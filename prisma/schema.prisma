@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  slug        String   @unique
+  tagline     String
+  description String
+  price       Float
+  badge       String?
+  goals       String[]
+  features    String[]
+  peptides    String[]
+  isPopular   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("products")
+}
+
+model Testimonial {
+  id        Int      @id @default(autoincrement())
+  name      String
+  location  String
+  goal      String
+  rating    Int      @default(5)
+  content   String
+  verified  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@map("testimonials")
+}
+
+model NewsletterSubscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createdAt DateTime @default(now())
+
+  @@map("newsletter_subscribers")
+}
+
+model QuizSubmission {
+  id              Int      @id @default(autoincrement())
+  goals           String[]
+  recommendedSlug String
+  email           String?
+  createdAt       DateTime @default(now())
+
+  @@map("quiz_submissions")
+}
